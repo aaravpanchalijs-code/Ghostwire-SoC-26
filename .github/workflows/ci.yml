@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go (${{ matrix.module }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - coordination
+          - client-backend
+          - relay-server
+          - shared/relayticket
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+          cache-dependency-path: |
+            coordination/go.mod
+            coordination/go.sum
+            client-backend/go.mod
+            client-backend/go.sum
+            relay-server/go.mod
+            shared/relayticket/go.mod
+      - name: Check gofmt
+        working-directory: ${{ matrix.module }}
+        shell: bash
+        run: |
+          files=$(gofmt -l $(git ls-files '*.go'))
+          if [[ -n "$files" ]]; then
+            printf 'Go files need gofmt:\n%s\n' "$files"
+            exit 1
+          fi
+      - name: Test
+        working-directory: ${{ matrix.module }}
+        run: go test ./...
+      - name: Build
+        working-directory: ${{ matrix.module }}
+        run: go build ./...
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12
+          cache: npm
+          cache-dependency-path: client-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
