@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
 )
 
 type LoginRequest struct {

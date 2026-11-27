@@ -1,15 +1,15 @@
-module github.com/devlup-labs/Ghostwire/client-backend
+module github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend
 
 go 1.26.4
 
 require (
-	github.com/devlup-labs/Ghostwire/shared/relayticket v0.0.0
+	github.com/aaravpanchalijs-code/Ghostwire-SoC-26/shared/relayticket v0.0.0
 	github.com/pion/stun v0.6.1
 	github.com/vishvananda/netlink v1.3.1
 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10
 )
 
-replace github.com/devlup-labs/Ghostwire/shared/relayticket => ../shared/relayticket
+replace github.com/aaravpanchalijs-code/Ghostwire-SoC-26/shared/relayticket => ../shared/relayticket
 
 require (
 	github.com/google/go-cmp v0.6.0 // indirect

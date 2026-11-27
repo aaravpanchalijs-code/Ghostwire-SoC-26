@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/client-backend/relay"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/relay"
 )
 
 const punchMessage = "ghostwire-punch"

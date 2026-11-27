@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
 )
 
 func authorizedDevice(r *http.Request, deviceID string) (database.Device, int, error) {

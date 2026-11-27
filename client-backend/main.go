@@ -17,11 +17,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/client-backend/coordination"
-	"github.com/devlup-labs/Ghostwire/client-backend/firewall"
-	"github.com/devlup-labs/Ghostwire/client-backend/nat"
-	"github.com/devlup-labs/Ghostwire/client-backend/relay"
-	"github.com/devlup-labs/Ghostwire/client-backend/wireguard"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/coordination"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/firewall"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/nat"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/relay"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/wireguard"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
 

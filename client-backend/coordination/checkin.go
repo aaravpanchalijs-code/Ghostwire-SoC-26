@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/client-backend/firewall"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/client-backend/firewall"
 )
 
 var coordinationHTTPClient = &http.Client{Timeout: 10 * time.Second}

@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/shared/relayticket"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/shared/relayticket"
 )
 
 const authLimit = 4096
