@@ -6,7 +6,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
 	"github.com/gorilla/mux"
 )
 

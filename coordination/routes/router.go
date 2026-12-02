@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/routes/general"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/routes/general"
 	"github.com/gorilla/mux"
 )
 

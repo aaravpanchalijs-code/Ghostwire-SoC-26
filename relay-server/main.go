@@ -18,7 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/relay-server/server"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/relay-server/server"
 )
 
 type heartbeat struct {

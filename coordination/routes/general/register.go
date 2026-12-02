@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/coreos/go-oidc/v3/oidc"
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
 )
 
 type RegisterRequest struct {

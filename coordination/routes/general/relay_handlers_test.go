@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
-	"github.com/devlup-labs/Ghostwire/shared/relayticket"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/shared/relayticket"
 )
 
 func TestRelayAdminRBACAndAuthenticatedHeartbeat(t *testing.T) {

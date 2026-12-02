@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/shared/relayticket"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/shared/relayticket"
 )
 
 func testRelay(t *testing.T, max int) (*Server, string, ed25519.PrivateKey, *x509.CertPool) {

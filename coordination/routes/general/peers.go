@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
-	"github.com/devlup-labs/Ghostwire/shared/relayticket"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/shared/relayticket"
 )
 
 const peerOnlineWindow = 90 * time.Second

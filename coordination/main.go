@@ -4,9 +4,9 @@ import (
 	"log"
 	"os"
 
-	"github.com/devlup-labs/Ghostwire/coordination-server/database"
-	"github.com/devlup-labs/Ghostwire/coordination-server/routes"
-	"github.com/devlup-labs/Ghostwire/coordination-server/routes/general"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/database"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/routes"
+	"github.com/aaravpanchalijs-code/Ghostwire-SoC-26/coordination-server/routes/general"
 )
 
 func main() {
