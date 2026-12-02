@@ -13,15 +13,41 @@ Traditional remote-access networks often trust a device after it joins a broad n
 ## Architecture
 
 ```mermaid
-flowchart LR
-  B[Browser dashboard] -->|Google OIDC enrollment| C[Coordination API]
-  C <--> DB[(SQLite / GORM)]
-  A[Linux Ghostwire agent] -->|token refresh, check-in, peer refresh| C
-  C -->|authorized peer config and relay ticket| A
-  A <-->|direct UDP, STUN and hole punching| P[Authorized peer agent]
-  A <-->|WireGuard encrypted packets over TLS/TCP when direct fails| R[Relay service]
-  R <-->|opaque encrypted packets| P
-  B -->|user and admin views| C
+flowchart TB
+  subgraph Control[CONTROL PLANE · identity, policy and coordination]
+    Browser[React dashboard]
+    OIDC[Google OpenID Connect]
+    API[Go coordination API]
+    DB[(SQLite · GORM)]
+    Browser -->|sign in| OIDC
+    Browser <-->|HTTPS · dashboard APIs| API
+    API <-->|validate identity| OIDC
+    API <-->|users · devices · groups · policies · relay state| DB
+  end
+
+  subgraph Devices[DATA PLANE · Linux endpoints]
+    direction LR
+    A[Device A · Ghostwire agent]
+    WGA[WireGuard interface A]
+    B[Device B · Ghostwire agent]
+    WGB[WireGuard interface B]
+    A --> WGA
+    B --> WGB
+  end
+
+  A -->|HTTPS · refresh token · check-in · peer refresh| API
+  API -->|authorized peers · endpoints · short-lived relay ticket| A
+  B -->|HTTPS · refresh token · check-in · peer refresh| API
+  API -->|authorized peers · endpoints · short-lived relay ticket| B
+
+  STUN[External STUN service]
+  A -.->|discover public UDP mapping| STUN
+  B -.->|discover public UDP mapping| STUN
+
+  WGA <-->|1 · direct UDP after NAT traversal · end-to-end encrypted| WGB
+  Relay[TLS relay service]
+  WGA <-->|2 · fallback only · opaque WireGuard packets| Relay
+  Relay <-->|opaque packets| WGB
 ```
 
 ### Control plane and data plane
