@@ -6,40 +6,58 @@ Ghostwire separates identity and authorization decisions from packet transport. 
 
 ```mermaid
 flowchart TB
-  subgraph Control plane
-    Browser[React dashboard]
-    API[Go coordination API]
-    Store[(SQLite database via GORM)]
-    OIDC[Google OIDC]
-    Browser -->|enrollment and dashboard API| API
-    API -->|authorization code and ID token validation| OIDC
-    API <--> Store
+  subgraph CP[CONTROL PLANE · sets identity and allowed connectivity]
+    direction LR
+    UI[React dashboard]
+    Google[Google OIDC]
+    Coord[Go coordination API]
+    Store[(SQLite · GORM)]
+    UI -->|sign in| Google
+    UI <-->|HTTPS · user/admin requests| Coord
+    Coord <-->|validate OIDC identity| Google
+    Coord <-->|users · devices · groups · policies · relays · audit| Store
   end
 
-  subgraph Linux endpoint A
-    AgentA[Ghostwire Go agent]
-    WGA[WireGuard kernel interface]
-    NATA[Per-peer UDP proxy]
-    FW[nftables Ghostwire rules]
+  subgraph A[LINUX DEVICE A]
+    direction LR
+    AgentA[Ghostwire agent]
+    ProxyA[Per-peer UDP proxy]
+    WGA[WireGuard interface]
+    FWA[Ghostwire-owned nftables rules]
+    AgentA --> ProxyA
     AgentA --> WGA
-    AgentA --> NATA
-    AgentA --> FW
+    AgentA --> FWA
   end
 
-  subgraph Linux endpoint B
-    AgentB[Ghostwire Go agent]
-    WGB[WireGuard kernel interface]
+  subgraph B[LINUX DEVICE B]
+    direction LR
+    AgentB[Ghostwire agent]
+    ProxyB[Per-peer UDP proxy]
+    WGB[WireGuard interface]
+    FWB[Ghostwire-owned nftables rules]
+    AgentB --> ProxyB
     AgentB --> WGB
+    AgentB --> FWB
   end
 
-  AgentA -->|session refresh, check-in, peer refresh| API
-  AgentB -->|session refresh, check-in, peer refresh| API
-  NATA <-->|STUN mapping and direct UDP| NATA_B[Peer UDP proxy]
-  NATA_B --> AgentB
-  WGA <-->|encrypted WireGuard traffic| WGB
-  NATA <-->|TLS/TCP framed opaque packets| Relay[TLS relay service]
-  Relay <-->|TLS/TCP framed opaque packets| AgentB
+  AgentA -->|HTTPS · refresh · check-in · peer refresh| Coord
+  AgentB -->|HTTPS · refresh · check-in · peer refresh| Coord
+  Coord -->|authorized peer keys/endpoints · relay ticket| AgentA
+  Coord -->|authorized peer keys/endpoints · relay ticket| AgentB
+
+  STUN[External STUN service]
+  ProxyA -.->|public UDP mapping discovery| STUN
+  ProxyB -.->|public UDP mapping discovery| STUN
+
+  ProxyA <-->|1 · direct UDP · NAT traversal/hole punching| ProxyB
+  WGA <-->|WireGuard handshake and encrypted peer traffic| WGB
+
+  Relay[TLS relay service]
+  ProxyA <-->|2 · TLS/TCP fallback · framed opaque packets| Relay
+  Relay <-->|opaque WireGuard packets| ProxyB
 ```
+
+**How to read it:** the upper band is the control plane; it distributes identity-checked, policy-filtered connection details but does not carry peer application traffic. The lower band is the data plane: both agents configure their local WireGuard and firewall state, try direct UDP first, and use the relay only as a fallback. STUN reports a candidate public mapping; it does not prove that the other device can reach it. WireGuard encrypts peer traffic end to end, including when packets pass through the relay.
 
 ## Identity and enrollment
 
