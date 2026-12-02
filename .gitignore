@@ -1,0 +1,15 @@
+test.db
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+node_modules
+dist
+.DS_Store
+.env
+secrets/
+.env.*
+!.env.example
+coverage.out
+*.test
+ghostwire-agent
