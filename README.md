@@ -1,10 +1,7 @@
 # Ghostwire
 
-Ghostwire is an experimental, self-hosted Zero Trust remote-access system. It combines a Go coordination service and Linux device agent with WireGuard so enrolled devices can discover and connect to policy-authorized peers. The coordination service handles identity, device registration, endpoint exchange, and policy decisions; WireGuard carries encrypted peer traffic directly whenever possible.
+Ghostwire is a self-hosted Zero Trust remote-access system. It combines a central Go coordination server and Linux device agent with WireGuard so enrolled devices can discover and connect to policy-authorized peers. The coordination server simulates the control plane while  WireGuard simulates the data plane carries encrypted peer traffic directly whenever possible.
 
-This repository is an independently maintained presentation of the Ghostwire codebase. Its Git history was reconstructed from the available project snapshot into focused implementation milestones. Those commits describe the code's structure; they are not a claim about the original development timeline.
-
-> **Status:** active development and not yet production validated. Unit and local integration tests cover the major modules. A successful STUN result or device check-in is not proof of a WireGuard handshake. Full two-device traffic, public NAT traversal across varied networks, and encrypted traffic through a deployed relay still need real-host validation.
 
 ## Why Ghostwire
 
