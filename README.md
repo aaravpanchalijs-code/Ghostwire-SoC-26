@@ -224,16 +224,6 @@ RUN_STUN_TEST=1 go test ./nat -run '^TestDiscoverPublicAddr$' -count=1 -v
 
 The Linux namespace walkthrough is in [NETNS E2E guide](client-backend/scripts/NETNS_E2E.md). It requires network-administration privileges and validates local tunnel behavior, not public NAT traversal or relay handover.
 
-## Limitations and roadmap
-
-- Validate two real Linux agents, then repeat across separate networks and verify `wg show` handshakes and traffic counters.
-- Exercise WireGuard packet delivery and path switching through a deployed relay.
-- Run nftables changes on disposable VMs across supported distributions and verify startup, policy update, and shutdown cleanup.
-- Move enrollment session state out of process memory before multi-instance deployment.
-- Define backup/restore, upgrade, observability, and recovery procedures; evaluate PostgreSQL before concurrent or horizontally scaled operation.
-- Add pending-account approval/recovery workflows and improve account/device lifecycle UX.
-- Add automated security/dependency scanning and deployment validation to CI.
-
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
