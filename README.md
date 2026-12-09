@@ -9,67 +9,8 @@ Traditional remote-access networks often trust a device after it joins a broad n
 
 ## Architecture
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"background":"#192734","primaryColor":"#243b4d","primaryTextColor":"#f3f4f6","primaryBorderColor":"#58bfd5","lineColor":"#58bfd5","secondaryColor":"#1d3040","tertiaryColor":"#2d7bba","clusterBkg":"#1b2c3b","clusterBorder":"#58bfd5","fontFamily":"Inter, Arial"}}}%%
-flowchart TB
-  subgraph CP[CONTROL PLANE  ·  identity, policy and coordination]
-    direction LR
-    Browser[React dashboard]
-    OIDC[Google OIDC]
-    API[Go coordination API]
-    DB[(SQLite  ·  GORM)]
-    Browser -->|Sign in| OIDC
-    Browser <-->|HTTPS  ·  dashboard APIs| API
-    API <-->|Validate identity| OIDC
-    API <-->|Users  ·  devices  ·  policies  ·  relay state| DB
-  end
+<img width="2566" height="1542" alt="image" src="https://github.com/user-attachments/assets/144e1f69-a65c-48a9-bb92-71fa7e99e972" />
 
-  subgraph DP[DATA PLANE  ·  Linux endpoints]
-    direction LR
-    subgraph DA[DEVICE A]
-      direction TB
-      AgentA[Ghostwire agent]
-      ProxyA[UDP proxy]
-      WGA[WireGuard interface]
-      FWA[Ghostwire nftables rules]
-      AgentA -->|manages| WGA
-      AgentA -->|discovers and forwards UDP| ProxyA
-      AgentA -->|manages| FWA
-    end
-    subgraph DB2[DEVICE B]
-      direction TB
-      AgentB[Ghostwire agent]
-      ProxyB[UDP proxy]
-      WGB[WireGuard interface]
-      FWB[Ghostwire nftables rules]
-      AgentB -->|manages| WGB
-      AgentB -->|discovers and forwards UDP| ProxyB
-      AgentB -->|manages| FWB
-    end
-  end
-
-  AgentA -->|HTTPS  ·  refresh  ·  check-in  ·  peer refresh| API
-  API -->|Authorized peers  ·  endpoints  ·  short-lived relay ticket| AgentA
-  AgentB -->|HTTPS  ·  refresh  ·  check-in  ·  peer refresh| API
-  API -->|Authorized peers  ·  endpoints  ·  short-lived relay ticket| AgentB
-
-  STUN[External STUN service]
-  ProxyA -.->|Public UDP mapping discovery| STUN
-  ProxyB -.->|Public UDP mapping discovery| STUN
-
-  ProxyA <-->|1  ·  Direct UDP / NAT traversal| ProxyB
-  WGA <-->|WireGuard encrypted peer traffic| WGB
-  Relay[TLS relay service]
-  ProxyA <-->|2  ·  Fallback only  ·  opaque WireGuard packets| Relay
-  Relay <-->|Opaque packets| ProxyB
-
-  classDef service fill:#243b4d,stroke:#58bfd5,color:#f3f4f6,stroke-width:2px;
-  classDef endpoint fill:#1d3040,stroke:#2d7bba,color:#f3f4f6,stroke-width:2px;
-  classDef accent fill:#203c4b,stroke:#f58235,color:#f3f4f6,stroke-width:2px;
-  class Browser,OIDC,API,DB,STUN service;
-  class AgentA,ProxyA,WGA,FWA,AgentB,ProxyB,WGB,FWB endpoint;
-  class Relay accent;
-```
 ### Control plane and data plane
 
 - **Control plane:** the browser and device agents use HTTPS/HTTP API requests to authenticate, register devices, refresh tokens, report endpoints, and retrieve authorized peer configuration. The Go coordination server stores users, devices, groups, roles, policy records, relay state, and audit events in SQLite through GORM.
