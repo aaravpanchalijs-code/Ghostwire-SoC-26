@@ -18,15 +18,11 @@ The diagrams below were made during development. They show the intended system i
 
 This is the broadest view. The management plane is the React dashboard and its administrative actions; the control plane is the coordination API, OIDC identity flow, and SQLite state; the data plane is traffic between device agents. The coordination server returns authorized peer configuration, while WireGuard carries the encrypted peer traffic.
 
-**What matches today:** the repository has the dashboard, Google OIDC enrollment, one Go coordination API, SQLite persistence, a Linux agent, WireGuard, UDP traversal, and an optional TLS relay. The coordination API listens on `127.0.0.1:8000` by default and serves both user/device routes and `/api/v1/admin/...` routes. There is no separate “Admin dashboard API” service and no admin polling channel for pending registration requests. A valid Google identity must already map to an approved Ghostwire user. A relay is available only when configured and healthy. The diagram’s “active tunnel” is an intended result; the repository status below records that a two-agent tunnel has not yet been demonstrated end to end.
-
 ### 2. Device agent and control plane
 
 <img width="100%" alt="Device agent, coordination API, policy engine, database, and WireGuard interfaces" src="docs/images/architecture/device-agent-and-control-plane.png" />
 
 This view focuses on what runs on a device and how it receives updates. A local agent needs privileged access to configure the operating system’s WireGuard interface and host firewall. The coordination service supplies peer keys, virtual addresses, and effective policy; it does not carry normal peer application traffic.
-
-**What matches today:** the Go agent configures a Linux kernel WireGuard interface and Ghostwire-owned nftables rules, then asks the coordination service for authorized peers. **What has changed:** the screenshot’s “Client app (GUI/CLI) → local IPC → Go device agent” is not the current layout. The repository contains a browser dashboard and a separately launched Go agent; it does not implement a desktop client or a local IPC bridge between them. The agent refreshes peer state on its 10-second loop. The SQLite database is local to the coordination service, rather than a multi-instance database shared across servers.
 
 ### 3. First-time device enrollment
 
@@ -50,22 +46,8 @@ The implemented routes are `POST /api/v1/checkin` and `GET /api/v1/peers`, authe
 
 Each agent reports its endpoint candidate and requests peers permitted by ownership, group membership, and policy. The agents attempt UDP hole punching and configure WireGuard using the peer public keys and virtual addresses. STUN reveals a mapping observed by a STUN server; it cannot establish that the other peer can reach that mapping. NAT and firewall behavior can prevent a direct path, especially with restrictive or symmetric NATs.
 
-This drawing is directionally consistent with the current code, but it simplifies the sequence: the server’s check-in updates endpoint and last-seen state, and a separate peer request returns authorized peer configuration. The code uses a 90-second server-side online window; this is based on recent API activity, not a WireGuard handshake. The agent’s path decision uses handshake state and direct-packet evidence. An authorized TLS/TCP relay can be returned when configured, and the agent can attempt it after the fallback timeout. Local tests cover the individual pieces, but successful public two-device NAT traversal, encrypted relay traffic, and live direct/relay handover remain unverified.
+The server’s check-in updates endpoint and last-seen state, and a separate peer request returns authorized peer configuration. The code uses a 90-second server-side online window; this is based on recent API activity, not a WireGuard handshake. The agent’s path decision uses handshake state and direct-packet evidence. An authorized TLS/TCP relay can be returned when configured, and the agent can attempt it after the fallback timeout. Local tests cover the individual pieces, but successful public two-device NAT traversal, encrypted relay traffic, and live direct/relay handover remain unverified.
 
-### Implementation alignment at a glance
-
-| Diagram concept | Current repository status |
-| --- | --- |
-| React dashboard and central coordination API | Implemented; dashboard and admin endpoints use the same API service |
-| Google sign-in, device registration, approved users | Implemented with OIDC/PKCE; users must already be approved |
-| Local GUI/CLI communicating with an agent over IPC | Not implemented; browser dashboard and Go agent are separate programs |
-| SQLite-backed users, devices, groups, policies, and relay records | Implemented for a single coordination service |
-| Periodic peer authorization and WireGuard reconciliation | Implemented; the agent refreshes every 10 seconds |
-| STUN endpoint discovery and best-effort UDP hole punching | Implemented and locally tested; public two-NAT success is not established |
-| TLS relay with pair-bound tickets | Implemented and locally tested; deployed encrypted tunnel traffic is not yet demonstrated |
-| Live tunnel between two independently deployed agents | Not yet demonstrated end to end |
-
-For protocol details, trust boundaries, and scaling limits, see [Architecture notes](docs/ARCHITECTURE.md). For evidence and remaining validation work, see [Project status](PROJECT_STATUS.md).
 
 ## Technology
 
