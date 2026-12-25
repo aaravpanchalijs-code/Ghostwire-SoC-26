@@ -1,7 +1,8 @@
 # Ghostwire
 
-Ghostwire is a self-hosted Zero Trust remote-access system. It combines a central Go coordination server and Linux device agent with WireGuard so enrolled devices can discover and connect to policy-authorized peers. The coordination server simulates the control plane while  WireGuard simulates the data plane carries encrypted peer traffic directly whenever possible.
+This project is being built as a part of DevlUp-Labs Summer Of Code 2026. [Repository](https://github.com/devlup-labs/Ghostwire)
 
+Ghostwire is a self-hosted Zero Trust remote-access system. It combines a central Go coordination server and Linux device agent with WireGuard so enrolled devices can discover and connect to policy-authorized peers. The coordination server acts as the control plane, while WireGuard forms the data plane, carrying encrypted peer traffic directly whenever possible.
 
 ## Why Ghostwire
 
