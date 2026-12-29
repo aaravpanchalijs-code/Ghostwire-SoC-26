@@ -1,6 +1,6 @@
 # Ghostwire
 
-This project is being built as a part of DevlUp-Labs Summer Of Code 2026. [Repository](https://github.com/devlup-labs/Ghostwire)
+<b>This project is being built as a part of DevlUp-Labs Summer Of Code 2026.</b> [Repository](https://github.com/devlup-labs/Ghostwire)
 
 Ghostwire is a self-hosted remote-access system built around a Go coordination server, Linux device agents, and WireGuard. The coordination server authenticates users and devices, applies peer-access policy, and distributes connection configuration. Agents use WireGuard to carry encrypted peer traffic directly when the network permits it, with a configured relay available as a fallback.
 
